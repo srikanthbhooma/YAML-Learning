@@ -1,8 +1,10 @@
-
 name: My First Workflow
 
 on:
   workflow_dispatch:
+    push:
+      branches:
+        -main
 
 jobs:
   hello-job:
@@ -11,3 +13,21 @@ jobs:
     steps:
       - name: Print message
         run: echo "Hello, GitHub Actions!"
+
+      - name: Check operating system
+        run: cat /etc/os-release
+
+      - name: Check CPU
+        run: nproc
+
+      - name: Check memory
+        run: free -h
+
+      - name: Check disk space
+        run: df -h
+
+      - name: Check installed tools
+        run: |
+          git --version
+          gcc --version
+          python3 --version
