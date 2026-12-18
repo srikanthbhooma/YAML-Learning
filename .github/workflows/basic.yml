@@ -2,9 +2,9 @@ name: My First Workflow
 
 on:
   workflow_dispatch:
-    push:
-      branches:
-        -main
+  push:
+    branches:
+      - main
 
 jobs:
   hello-job:
