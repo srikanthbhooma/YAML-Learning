@@ -11,23 +11,14 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Print message
-        run: echo "Hello, GitHub Actions!"
+      - name: Checkout source code
+        uses: actions/checkout@v4
 
-      - name: Check operating system
-        run: cat /etc/os-release
+      - name: Check GCC version
+        run: gcc --version
 
-      - name: Check CPU
-        run: nproc
+      - name: Compile C program
+        run: gcc -Wall -Wextra hello.c -o hello
 
-      - name: Check memory
-        run: free -h
-
-      - name: Check disk space
-        run: df -h
-
-      - name: Check installed tools
-        run: |
-          git --version
-          gcc --version
-          python3 --version
+      - name: Execute C program
+        run: ./hello
